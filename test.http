@@ -1,0 +1,37 @@
+@baseUrl = http://localhost:3000/api
+
+### 1. Register User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "username": "a_user_123",
+    "password": "helohelo123"
+}
+
+### 2. Login & Save Token
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "username": "a_user_123",
+    "password": "helohelo123"
+}
+
+### 3. Save the Token
+@authToken = {{login.response.body.token}}
+
+### 4. Create a Project
+
+POST {{baseUrl}}/projects
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "name": "Build API documentation"
+}
+
+### 5. Get My Projects
+GET {{baseUrl}}/projects
+Authorization: Bearer {{authToken}}
